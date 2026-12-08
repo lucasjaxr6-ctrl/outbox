@@ -9,325 +9,376 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#F3F5F4}
+body{margin:0;background:#F3F5F4}html{scroll-behavior:smooth}section[id]{scroll-margin-top:68px}
 a{color:#1F846E}a:hover{color:#186D5A}
 .wrap{max-width:1200px;margin:0 auto;padding:0 24px;box-sizing:border-box}
 .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px;align-items:center}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px;align-items:center}
 .g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.h2{font-family:Manrope,sans-serif;font-weight:800;font-size:clamp(30px,4vw,48px);line-height:1.05;letter-spacing:-0.035em;color:#0E1714;margin:0}
-.card{background:#fff;border:1px solid #D8DFDC;border-radius:16px;padding:28px;box-sizing:border-box}
-.ic{width:44px;height:44px;border-radius:12px;background:#E6F4F0;color:#1F846E;display:flex;align-items:center;justify-content:center}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:10px;background:#1F846E;color:#fff !important;font-weight:600;font-size:15px;text-decoration:none;box-shadow:0 8px 18px -10px rgba(31,132,110,.65)}
-.btn2{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:10px;border:1px solid #B9C4C0;background:#fff;color:#0E1714 !important;font-weight:600;font-size:15px;text-decoration:none}
-.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:#fff;border:1px solid #D8DFDC;font-size:13.5px;font-weight:500;color:#0E1714}
-.li{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.55;color:#33403C}
-.li svg{flex:none;margin-top:3px;color:#1F846E}
-details{border-bottom:1px solid #D8DFDC;padding:20px 0}summary{cursor:pointer;font-weight:600;font-size:17px;color:#0E1714;list-style:none}
-@media (max-width:960px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g2{grid-template-columns:minmax(0,1fr);gap:32px}.hidem{display:none !important}}
+.h2{font-family:Manrope,sans-serif;font-weight:800;font-size:clamp(32px,4.4vw,56px);line-height:1.02;letter-spacing:-0.04em;color:#0E1714;margin:0}
+.k{font-size:14px;font-weight:600;color:#1F846E}
+.card{background:#fff;border:1px solid #D8DFDC;border-radius:18px;padding:28px;box-sizing:border-box;transition:transform .4s cubic-bezier(.22,1,.36,1),box-shadow .4s,border-color .4s}
+.card:hover{transform:translateY(-6px);box-shadow:0 24px 48px -28px rgba(14,23,20,.35);border-color:#9FD9C9}
+.ic{width:48px;height:48px;border-radius:14px;background:#E6F4F0;color:#1F846E;display:flex;align-items:center;justify-content:center;transition:transform .5s cubic-bezier(.34,1.56,.64,1)}.card:hover .ic{transform:rotate(-8deg) scale(1.1)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 24px;border-radius:12px;background:#1F846E;color:#fff !important;font-weight:600;font-size:15.5px;text-decoration:none;box-shadow:0 10px 24px -10px rgba(31,132,110,.8);transition:transform .25s,background .25s}.btn:hover{background:#186D5A;transform:translateY(-2px)}.btn svg{transition:transform .25s}.btn:hover svg{transform:translateX(4px)}
+.btn2{display:inline-flex;align-items:center;min-height:52px;padding:0 22px;border-radius:12px;border:1px solid rgba(255,255,255,.22);color:#fff !important;font-weight:600;font-size:15.5px;text-decoration:none;transition:background .25s}.btn2:hover{background:rgba(255,255,255,.08)}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:#fff;border:1px solid #D8DFDC;font-size:14px;font-weight:600;color:#0E1714;white-space:nowrap}
+.li{display:flex;gap:12px;align-items:flex-start;font-size:15.5px;line-height:1.55;color:#33403C;padding:14px 0;border-bottom:1px solid #E3E8E6}.li svg{flex:none;margin-top:3px;color:#1F846E}
+details{border-bottom:1px solid #D8DFDC;padding:22px 0}summary{cursor:pointer;font-weight:600;font-size:17px;color:#0E1714;list-style:none;display:flex;justify-content:space-between;gap:16px}summary::after{content:"+";color:#1F846E;font-size:22px;line-height:1;transition:transform .3s}details[open] summary::after{transform:rotate(45deg)}
+.js .rv{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1);transition-delay:var(--d,0s)}.js .rv.sc{transform:scale(.92)}.js .rv.l{transform:translateX(-48px)}.js .rv.r{transform:translateX(48px)}.js .rv.in{opacity:1;transform:none}
+.js .bar{transform:scaleX(0);transform-origin:left;transition:transform 1.8s cubic-bezier(.22,1,.36,1) .2s}.js .in .bar,.js .bar.in{transform:scaleX(1)}
+.w{display:inline-block;animation:up 1s cubic-bezier(.22,1,.36,1) both;animation-delay:var(--d,0s)}
+@keyframes up{from{opacity:0;transform:translateY(60%)}to{opacity:1;transform:none}}
+@keyframes ring{0%{transform:translate(-50%,-50%) scale(.3);opacity:.7}100%{transform:translate(-50%,-50%) scale(1.5);opacity:0}}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+@keyframes toast{0%,3%{opacity:0;transform:translateY(18px) scale(.94)}7%,22%{opacity:1;transform:none}26%,100%{opacity:0;transform:translateY(-12px) scale(.98)}}
+@keyframes mq{to{transform:translateX(-50%)}}
+@keyframes trv{0%{left:0;opacity:0}12%,88%{opacity:1}100%{left:100%;opacity:0}}
+@keyframes gl{0%,100%{opacity:.5;transform:translate(-50%,-50%) scale(1)}50%{opacity:.85;transform:translate(-50%,-50%) scale(1.12)}}
+@keyframes onA{0%,44%{opacity:1}50%,94%{opacity:0}100%{opacity:1}}@keyframes onB{0%,44%{opacity:0}50%,94%{opacity:1}100%{opacity:0}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+.tilt{transform:perspective(1400px) rotateY(min(0deg,calc(-16deg + var(--sy,0) * .04deg))) rotateX(min(0deg,calc(-6deg + var(--sy,0) * .015deg))) translateY(calc(var(--sy,0) * -.12px))}
+@media (max-width:960px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g2{grid-template-columns:minmax(0,1fr);gap:36px}.hidem{display:none !important}.stk{position:static !important}.herov{height:auto !important;padding:40px 0 56px}.herov img{width:230px !important}.tilt{transform:none}}
 @media (max-width:620px){.g3,.g4{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important}.js .rv,.js .bar{opacity:1 !important;transform:none !important}.toast{opacity:1 !important;position:static !important}}
 </style>
-<style>html{scroll-behavior:smooth}section[id]{scroll-margin-top:68px}</style>
 </head>
 <body>
-<div style="font-family: Inter, system-ui, sans-serif; color: #0E1714; background: #F3F5F4; width: 100%">
+<div style="font-family: Inter, system-ui, sans-serif; color: #0E1714; background: #F3F5F4; width: 100%; overflow-x: hidden">
 
 <!-- NAV -->
-<header style="position: sticky; top: 0; z-index: 10; background: rgba(243,245,244,.9); backdrop-filter: blur(12px); border-bottom: 1px solid #D8DFDC">
+<header style="position: sticky; top: 0; z-index: 20; background: rgba(9,17,14,.72); backdrop-filter: blur(14px) saturate(1.3); border-bottom: 1px solid rgba(255,255,255,.08)">
 <div class="wrap" style="display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 16px">
 <div style="display: flex; align-items: center; gap: 10px">
 <img src="img/vox-logo.png" alt="VOX" style="height: 28px; width: auto">
-<span style="font-family: Manrope, sans-serif; font-weight: 800; font-size: 20px; letter-spacing: -0.03em">VOX</span>
+<span style="font-family: Manrope, sans-serif; font-weight: 800; font-size: 20px; letter-spacing: -0.03em; color: #fff">VOX</span>
 </div>
 <nav class="hidem" style="display: flex; gap: 28px; font-size: 14.5px; font-weight: 500">
-<a href="#beneficios" style="color: #56635F; text-decoration: none">Benefícios</a>
-<a href="#gateways" style="color: #56635F; text-decoration: none">Gateways</a>
-<a href="#recuperacao" style="color: #56635F; text-decoration: none">Recuperação</a>
-<a href="#planos" style="color: #56635F; text-decoration: none">Planos</a>
-<a href="#duvidas" style="color: #56635F; text-decoration: none">Dúvidas</a>
+<a href="#beneficios" style="color: #A9BDB7; text-decoration: none">Benefícios</a>
+<a href="#gateways" style="color: #A9BDB7; text-decoration: none">Smart Routing</a>
+<a href="#recuperacao" style="color: #A9BDB7; text-decoration: none">Recuperação</a>
+<a href="#planos" style="color: #A9BDB7; text-decoration: none">Planos</a>
+<a href="#duvidas" style="color: #A9BDB7; text-decoration: none">Dúvidas</a>
 </nav>
-<a class="btn" href="#planos" style="min-height: 44px; font-size: 14px">Criar conta grátis</a>
+<a class="btn" href="#planos" style="min-height: 44px; font-size: 14px; padding: 0 18px">Criar conta grátis</a>
 </div>
 </header>
 
 <!-- HERO -->
-<section style="padding: 72px 0 56px; background-image: linear-gradient(rgba(14,23,20,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(14,23,20,.05) 1px, transparent 1px); background-size: 48px 48px">
-<div class="wrap g2">
-<div style="display: flex; flex-direction: column; gap: 24px">
-<span class="chip" style="align-self: flex-start"><span style="width: 8px; height: 8px; border-radius: 50%; background: #22BF9D"></span>Checkout próprio para lojas Shopify</span>
-<h1 style="margin: 0; font-family: Manrope, sans-serif; font-weight: 800; font-size: clamp(40px, 5.6vw, 72px); line-height: 0.98; letter-spacing: -0.045em">Venda mais com um checkout que é seu.</h1>
-<p style="margin: 0; font-size: 19px; line-height: 1.6; color: #56635F; max-width: 34rem">A VOX substitui o checkout da Shopify por um checkout rápido, com a sua marca, Pix e cartão em qualquer um dos 19 gateways integrados — e todas as ferramentas para converter o tráfego pago que você já está comprando.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 12px">
-<a class="btn" href="#planos">Começar grátis no plano Basic
+<section style="position: relative; background: #09110E; color: #fff; overflow: hidden; padding: 88px 0 0">
+<div aria-hidden="true" style="position: absolute; inset: 0; background-image: linear-gradient(rgba(115,232,206,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(115,232,206,.07) 1px, transparent 1px); background-size: 56px 56px; -webkit-mask-image: radial-gradient(ellipse 80% 70% at 70% 40%, #000 30%, transparent 75%); mask-image: radial-gradient(ellipse 80% 70% at 70% 40%, #000 30%, transparent 75%)"></div>
+<div aria-hidden="true" style="position: absolute; left: 72%; top: 46%; width: 780px; height: 780px; border-radius: 50%; background: radial-gradient(circle, rgba(34,191,157,.42), rgba(34,191,157,0) 65%); animation: gl 7s ease-in-out infinite"></div>
+<div aria-hidden="true" class="hidem" style="position: absolute; left: 72%; top: 46%; width: 760px; height: 760px; border-radius: 50%; border: 1.5px solid rgba(115,232,206,.5); animation: ring 6s linear infinite"></div>
+<div aria-hidden="true" class="hidem" style="position: absolute; left: 72%; top: 46%; width: 760px; height: 760px; border-radius: 50%; border: 1.5px solid rgba(115,232,206,.5); animation: ring 6s linear 2s infinite"></div>
+<div aria-hidden="true" class="hidem" style="position: absolute; left: 72%; top: 46%; width: 760px; height: 760px; border-radius: 50%; border: 1.5px solid rgba(115,232,206,.5); animation: ring 6s linear 4s infinite"></div>
+
+<div class="wrap g2" style="position: relative; min-height: 640px; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 28px; padding-bottom: 40px">
+<span class="w" style="--d: .05s; align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(115,232,206,.35); background: rgba(115,232,206,.08); font-size: 13.5px; font-weight: 600; color: #73E8CE"><span style="width: 8px; height: 8px; border-radius: 50%; background: #22BF9D; animation: blink 1.6s infinite"></span>Checkout próprio para lojas Shopify</span>
+<h1 style="margin: 0; font-family: Manrope, sans-serif; font-weight: 800; font-size: clamp(46px, 7vw, 92px); line-height: .95; letter-spacing: -0.055em">
+<span style="display: block; overflow: hidden; padding-bottom: .06em"><span class="w" style="--d: .15s">Venda</span> <span class="w" style="--d: .22s">mais.</span></span>
+<span style="display: block; overflow: hidden; padding-bottom: .06em"><span class="w" style="--d: .32s">Com</span> <span class="w" style="--d: .38s">um</span> <span class="w" style="--d: .44s">checkout</span></span>
+<span style="display: block; overflow: hidden; padding-bottom: .06em"><span class="w" style="--d: .54s; color: #73E8CE">que</span> <span class="w" style="--d: .6s; color: #73E8CE">é</span> <span class="w" style="--d: .66s; color: #73E8CE">seu.</span></span>
+</h1>
+<p class="w" style="--d: .8s; margin: 0; font-size: 19px; line-height: 1.6; color: #A9BDB7; max-width: 32rem">Sua marca, seu domínio, Pix e cartão em 19 gateways — e as ferramentas certas para converter o tráfego pago que você já paga.</p>
+<div class="w" style="--d: .92s; display: flex; flex-wrap: wrap; gap: 12px">
+<a class="btn" href="#planos">Começar grátis
 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-<a class="btn2" href="#beneficios">Ver todos os benefícios</a>
+<a class="btn2" href="#beneficios">Ver os benefícios</a>
 </div>
-<p style="margin: 0; font-size: 13.5px; color: #56635F">Sem mensalidade no Basic · O dinheiro das vendas cai direto na sua conta do gateway</p>
+<p class="w" style="--d: 1s; margin: 0; font-size: 13.5px; color: #7F958F">Sem mensalidade no Basic · O dinheiro cai direto na sua conta do gateway</p>
 </div>
-<div style="display: flex; justify-content: center; gap: 16px; align-items: flex-start">
-<img src="img/checkout-1.webp" alt="Checkout VOX no celular: etapa de identificação" style="width: 46%; max-width: 260px; border-radius: 28px; border: 8px solid #0E1714; box-shadow: 0 30px 60px -30px rgba(14,23,20,.45)">
-<img src="img/checkout-3.webp" alt="Checkout VOX no celular: etapa de pagamento" style="width: 46%; max-width: 260px; border-radius: 28px; border: 8px solid #0E1714; box-shadow: 0 30px 60px -30px rgba(14,23,20,.45); margin-top: 56px">
+
+<div class="herov" style="position: relative; height: 640px; display: flex; justify-content: center; align-items: center">
+<div class="tilt" style="position: relative; transform-style: preserve-3d">
+<div style="animation: fl 6s ease-in-out infinite">
+<img src="img/checkout-3.webp" alt="Checkout VOX no celular, etapa de pagamento" style="display: block; width: 290px; border-radius: 36px; border: 10px solid #1A2420; box-shadow: 0 60px 120px -40px rgba(0,0,0,.8), 0 0 0 1px rgba(115,232,206,.25)">
 </div>
 </div>
-<p class="wrap" style="margin-top: 20px; font-size: 12.5px; color: #7B8884; text-align: right">Capturas do checkout real com uma loja fictícia</p>
+<div class="toast" style="position: absolute; left: -2%; top: 14%; background: #fff; color: #0E1714; border-radius: 14px; padding: 12px 16px; display: flex; gap: 12px; align-items: center; box-shadow: 0 20px 40px -16px rgba(0,0,0,.6); animation: toast 12s cubic-bezier(.22,1,.36,1) 1.2s infinite both">
+<span style="width: 34px; height: 34px; border-radius: 10px; background: #E6F4F0; color: #1F846E; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span>
+<span><span style="display: block; font-size: 13px; color: #56635F">Pix aprovado</span><b style="font-size: 16px">R$ 189,90</b></span>
+</div>
+<div class="toast" style="position: absolute; right: -4%; top: 30%; background: #fff; color: #0E1714; border-radius: 14px; padding: 12px 16px; display: flex; gap: 12px; align-items: center; box-shadow: 0 20px 40px -16px rgba(0,0,0,.6); animation: toast 12s cubic-bezier(.22,1,.36,1) 4.2s infinite both">
+<span style="width: 34px; height: 34px; border-radius: 10px; background: #E6F4F0; color: #1F846E; display: flex; align-items: center; justify-content: center; font-weight: 800">+</span>
+<span><span style="display: block; font-size: 13px; color: #56635F">Order bump aceito</span><b style="font-size: 16px">+ R$ 39,90</b></span>
+</div>
+<div class="toast" style="position: absolute; left: 0; bottom: 22%; background: #fff; color: #0E1714; border-radius: 14px; padding: 12px 16px; display: flex; gap: 12px; align-items: center; box-shadow: 0 20px 40px -16px rgba(0,0,0,.6); animation: toast 12s cubic-bezier(.22,1,.36,1) 7.2s infinite both">
+<span style="width: 34px; height: 34px; border-radius: 10px; background: #E6F4F0; color: #1F846E; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></span>
+<span><span style="display: block; font-size: 13px; color: #56635F">Carrinho recuperado</span><b style="font-size: 16px">por e-mail</b></span>
+</div>
+<div class="toast" style="position: absolute; right: -2%; bottom: 12%; background: #fff; color: #0E1714; border-radius: 14px; padding: 12px 16px; display: flex; gap: 12px; align-items: center; box-shadow: 0 20px 40px -16px rgba(0,0,0,.6); animation: toast 12s cubic-bezier(.22,1,.36,1) 10.2s infinite both">
+<span style="width: 34px; height: 34px; border-radius: 10px; background: #E6F4F0; color: #1F846E; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M8 21H3v-5M21 3l-7 7M3 21l7-7"/></svg></span>
+<span><span style="display: block; font-size: 13px; color: #56635F">Pix trocado de gateway</span><b style="font-size: 16px">em 1 clique</b></span>
+</div>
+<span style="position: absolute; bottom: 10px; right: 0; font-size: 12px; color: #5E736D">Demonstração · loja fictícia</span>
+</div>
+</div>
+
+<!-- MARQUEE -->
+<div style="position: relative; border-top: 1px solid rgba(255,255,255,.08); padding: 22px 0; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent)">
+<div aria-label="19 gateways integrados" style="display: flex; gap: 48px; width: max-content; animation: mq 38s linear infinite; font-family: Manrope, sans-serif; font-weight: 700; font-size: 20px; color: #5E736D; letter-spacing: -0.02em">
+<span>Appmax</span><span>Beehive</span><span>BlackCat</span><span>FintPag</span><span>Freepay</span><span>HylexPay</span><span>HyperCash</span><span>MangoFy</span><span>Mercado Pago</span><span>MushPag</span><span>Pagar.me</span><span>PagNiv</span><span>Pagou.ai</span><span>PinPay</span><span>PixGo</span><span>PushinPay</span><span>VeoPag</span><span>Vext</span><span>Wappi</span>
+<span aria-hidden="true">Appmax</span><span aria-hidden="true">Beehive</span><span aria-hidden="true">BlackCat</span><span aria-hidden="true">FintPag</span><span aria-hidden="true">Freepay</span><span aria-hidden="true">HylexPay</span><span aria-hidden="true">HyperCash</span><span aria-hidden="true">MangoFy</span><span aria-hidden="true">Mercado Pago</span><span aria-hidden="true">MushPag</span><span aria-hidden="true">Pagar.me</span><span aria-hidden="true">PagNiv</span><span aria-hidden="true">Pagou.ai</span><span aria-hidden="true">PinPay</span><span aria-hidden="true">PixGo</span><span aria-hidden="true">PushinPay</span><span aria-hidden="true">VeoPag</span><span aria-hidden="true">Vext</span><span aria-hidden="true">Wappi</span>
+</div>
+</div>
 </section>
 
 <!-- NÚMEROS -->
-<section style="background: #fff; border-top: 1px solid #D8DFDC; border-bottom: 1px solid #D8DFDC; padding: 40px 0">
-<div class="wrap g4" style="text-align: left">
-<div><div style="font-family: Manrope, sans-serif; font-weight: 800; font-size: 40px; letter-spacing: -0.04em">R$ 50M+</div><div style="font-size: 14.5px; color: #56635F">em pagamentos processados</div></div>
-<div><div style="font-family: Manrope, sans-serif; font-weight: 800; font-size: 40px; letter-spacing: -0.04em">250 mil+</div><div style="font-size: 14.5px; color: #56635F">pedidos pagos</div></div>
-<div><div style="font-family: Manrope, sans-serif; font-weight: 800; font-size: 40px; letter-spacing: -0.04em">19</div><div style="font-size: 14.5px; color: #56635F">gateways integrados</div></div>
-<div><div style="font-family: Manrope, sans-serif; font-weight: 800; font-size: 40px; letter-spacing: -0.04em">5 min</div><div style="font-size: 14.5px; color: #56635F">entre cada conferência automática de pedidos</div></div>
+<section style="background: #fff; border-bottom: 1px solid #D8DFDC; padding: 56px 0">
+<div class="wrap g4">
+<div class="rv" style="--d: 0s"><div style="font-family: Manrope, sans-serif; font-weight: 800; font-size: clamp(40px, 4.4vw, 56px); letter-spacing: -0.05em; line-height: 1">R$ <span data-count="50">50</span>M+</div><div style="font-size: 15px; color: #56635F; margin-top: 8px">em pagamentos processados</div></div>
+<div class="rv" style="--d: .1s"><div style="font-family: Manrope, sans-serif; font-weight: 800; font-size: clamp(40px, 4.4vw, 56px); letter-spacing: -0.05em; line-height: 1"><span data-count="250">250</span> mil+</div><div style="font-size: 15px; color: #56635F; margin-top: 8px">pedidos pagos</div></div>
+<div class="rv" style="--d: .2s"><div style="font-family: Manrope, sans-serif; font-weight: 800; font-size: clamp(40px, 4.4vw, 56px); letter-spacing: -0.05em; line-height: 1"><span data-count="19">19</span></div><div style="font-size: 15px; color: #56635F; margin-top: 8px">gateways integrados</div></div>
+<div class="rv" style="--d: .3s"><div style="font-family: Manrope, sans-serif; font-weight: 800; font-size: clamp(40px, 4.4vw, 56px); letter-spacing: -0.05em; line-height: 1"><span data-count="5">5</span> min</div><div style="font-size: 15px; color: #56635F; margin-top: 8px">entre cada conferência automática</div></div>
 </div>
 </section>
 
 <!-- PILARES -->
-<section id="beneficios" style="padding: 96px 0">
-<div class="wrap" style="display: flex; flex-direction: column; gap: 48px">
-<div style="display: flex; flex-direction: column; gap: 16px; max-width: 760px">
-<span style="font-size: 14px; font-weight: 600; color: #1F846E">Por que a VOX</span>
+<section id="beneficios" style="padding: 112px 0">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 56px">
+<div class="rv" style="display: flex; flex-direction: column; gap: 16px; max-width: 780px">
+<span class="k">Por que a VOX</span>
 <h2 class="h2">Seis motivos para trocar o checkout da sua loja.</h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #56635F">Cada recurso foi feito para quem vende produto físico com tráfego pago: comprador no celular, decidindo rápido e desconfiado de checkout desconhecido.</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #56635F">Feito para quem vende com tráfego pago: comprador no celular, decidindo rápido e desconfiado de checkout desconhecido.</p>
 </div>
 <div class="g3">
-<div class="card" style="display: flex; flex-direction: column; gap: 14px">
+<div class="card rv" style="--d: 0s; display: flex; flex-direction: column; gap: 14px">
 <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></div>
-<h3 style="margin: 0; font-family: Manrope, sans-serif; font-size: 21px; font-weight: 800; letter-spacing: -0.02em">Mais conversão</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #56635F">Checkout em 3 etapas, mobile-first, com order bump, provas sociais, cupons, cronômetro e selo de segurança para fechar a venda do anúncio.</p>
+<h3 style="margin: 0; font-family: Manrope, sans-serif; font-size: 22px; font-weight: 800; letter-spacing: -0.02em">Mais conversão</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #56635F">Checkout em 3 etapas, mobile-first, com order bump, provas sociais, cupons, cronômetro e selo de segurança.</p>
 </div>
-<div class="card" style="display: flex; flex-direction: column; gap: 14px">
+<div class="card rv" style="--d: .1s; display: flex; flex-direction: column; gap: 14px">
 <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M8 21H3v-5M21 3l-7 7M3 21l7-7"/></svg></div>
-<h3 style="margin: 0; font-family: Manrope, sans-serif; font-size: 21px; font-weight: 800; letter-spacing: -0.02em">Gateway caiu? Troque em segundos</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #56635F">Pix e cartão configurados separados. Trocar de gateway é uma configuração no painel, não uma migração — domínio, produtos e ajustes continuam iguais.</p>
+<h3 style="margin: 0; font-family: Manrope, sans-serif; font-size: 22px; font-weight: 800; letter-spacing: -0.02em">Gateway caiu? Troque em segundos</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #56635F">Pix e cartão separados. Trocar de gateway é uma configuração no painel, não uma migração.</p>
 </div>
-<div class="card" style="display: flex; flex-direction: column; gap: 14px">
+<div class="card rv" style="--d: .2s; display: flex; flex-direction: column; gap: 14px">
 <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>
-<h3 style="margin: 0; font-family: Manrope, sans-serif; font-size: 21px; font-weight: 800; letter-spacing: -0.02em">Sua marca e seu domínio</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #56635F">O checkout veste as cores e o logo da loja e roda em checkout.sualoja.com.br, com HTTPS automático. Para o comprador, a VOX é invisível.</p>
+<h3 style="margin: 0; font-family: Manrope, sans-serif; font-size: 22px; font-weight: 800; letter-spacing: -0.02em">Sua marca e seu domínio</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #56635F">Cores e logo da loja em checkout.sualoja.com.br, com HTTPS automático. Para o comprador, a VOX é invisível.</p>
 </div>
-<div class="card" style="display: flex; flex-direction: column; gap: 14px">
+<div class="card rv" style="--d: .05s; display: flex; flex-direction: column; gap: 14px">
 <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></div>
-<h3 style="margin: 0; font-family: Manrope, sans-serif; font-size: 21px; font-weight: 800; letter-spacing: -0.02em">Vendas recuperadas no automático</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #56635F">E-mails de carrinho abandonado e de Pix não pago, com o código Pix renovado sozinho quando o cliente volta depois do prazo.</p>
+<h3 style="margin: 0; font-family: Manrope, sans-serif; font-size: 22px; font-weight: 800; letter-spacing: -0.02em">Vendas recuperadas no automático</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #56635F">E-mails de carrinho abandonado e de Pix não pago, com o código Pix renovado sozinho.</p>
 </div>
-<div class="card" style="display: flex; flex-direction: column; gap: 14px">
+<div class="card rv" style="--d: .15s; display: flex; flex-direction: column; gap: 14px">
 <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="5"/></svg></div>
-<h3 style="margin: 0; font-family: Manrope, sans-serif; font-size: 21px; font-weight: 800; letter-spacing: -0.02em">Tracking que não perde venda</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #56635F">Pixels da Meta, TikTok e Google, compra enviada pelo servidor para a Meta (Conversions API) e integração com a Utmify.</p>
+<h3 style="margin: 0; font-family: Manrope, sans-serif; font-size: 22px; font-weight: 800; letter-spacing: -0.02em">Tracking que não perde venda</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #56635F">Pixels da Meta, TikTok e Google, compra enviada pelo servidor para a Meta e integração com a Utmify.</p>
 </div>
-<div class="card" style="display: flex; flex-direction: column; gap: 14px">
+<div class="card rv" style="--d: .25s; display: flex; flex-direction: column; gap: 14px">
 <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
-<h3 style="margin: 0; font-family: Manrope, sans-serif; font-size: 21px; font-weight: 800; letter-spacing: -0.02em">Seu dinheiro, sua conta</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #56635F">Cada cobrança sai com a credencial da sua loja e o valor cai direto no seu gateway. A VOX nunca segura o seu faturamento.</p>
+<h3 style="margin: 0; font-family: Manrope, sans-serif; font-size: 22px; font-weight: 800; letter-spacing: -0.02em">Seu dinheiro, sua conta</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #56635F">Cada cobrança sai com a credencial da sua loja e cai direto no seu gateway. A VOX nunca segura o seu faturamento.</p>
 </div>
 </div>
 </div>
 </section>
 
-<!-- CONVERSÃO -->
-<section style="padding: 96px 0; background: #fff; border-top: 1px solid #D8DFDC; border-bottom: 1px solid #D8DFDC">
-<div class="wrap g2">
-<div style="display: flex; justify-content: center">
-<img src="img/checkout-2.webp" alt="Checkout VOX no celular: etapa de entrega" style="width: 70%; max-width: 300px; border-radius: 30px; border: 8px solid #0E1714; box-shadow: 0 30px 60px -30px rgba(14,23,20,.45)">
-</div>
-<div style="display: flex; flex-direction: column; gap: 24px">
-<span style="font-size: 14px; font-weight: 600; color: #1F846E">Conversão</span>
+<!-- CONVERSÃO: celular fixo + lista que entra no scroll -->
+<section style="padding: 112px 0; background: #fff; border-top: 1px solid #D8DFDC; border-bottom: 1px solid #D8DFDC">
+<div class="wrap g2" style="align-items: start">
+<div class="stk" style="position: sticky; top: 108px; display: flex; flex-direction: column; gap: 28px; align-items: flex-start">
+<div class="rv l" style="display: flex; flex-direction: column; gap: 16px">
+<span class="k">Conversão</span>
 <h2 class="h2">Feito para o comprador não hesitar.</h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #56635F">Cada campo a menos e cada sinal de confiança a mais vira venda. Tudo se liga e desliga pelo painel, sem programador.</p>
-<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 24px">
-<div class="li"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span><b>Order bump</b> — oferta extra sem tirar o cliente do fluxo</span></div>
-<div class="li"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span><b>Provas sociais</b> e avaliações cadastradas por você</span></div>
-<div class="li"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span><b>Cupons de desconto</b> geridos no painel</span></div>
-<div class="li"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span><b>Cronômetro de escassez</b> que nunca bloqueia a compra</span></div>
-<div class="li"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span><b>Pix com QR Code</b> e status de pagamento ao vivo</span></div>
-<div class="li"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span><b>Cartão com parcelamento</b> configurável por gateway</span></div>
-<div class="li"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span><b>CEP automático</b> e validação de CPF na hora</span></div>
-<div class="li"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span><b>Selo de segurança</b> no topo e no rodapé</span></div>
-<div class="li"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span><b>Opções de frete</b> com prazo e transportadora</span></div>
-<div class="li"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span><b>Página de obrigado</b> e rastreio com a sua marca</span></div>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #56635F">Cada campo a menos e cada sinal de confiança a mais vira venda. Tudo liga e desliga no painel, sem programador.</p>
 </div>
+<img class="rv sc hidem" src="img/checkout-1.webp" alt="Checkout VOX no celular, etapa de identificação" style="width: 240px; border-radius: 30px; border: 8px solid #0E1714; box-shadow: 0 40px 80px -40px rgba(14,23,20,.55)">
+</div>
+<div style="display: flex; flex-direction: column">
+<div class="li rv r" style="--d: 0s"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span><b>Order bump</b> — oferta extra sem tirar o cliente do fluxo.</span></div>
+<div class="li rv r" style="--d: .06s"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span><b>Provas sociais</b> e avaliações cadastradas por você.</span></div>
+<div class="li rv r" style="--d: .12s"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span><b>Cupons de desconto</b> geridos no painel.</span></div>
+<div class="li rv r" style="--d: .18s"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span><b>Cronômetro de escassez</b> que nunca bloqueia a compra.</span></div>
+<div class="li rv r" style="--d: 0s"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span><b>Pix com QR Code</b> e status de pagamento ao vivo.</span></div>
+<div class="li rv r" style="--d: .06s"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span><b>Cartão com parcelamento</b> configurável por gateway.</span></div>
+<div class="li rv r" style="--d: .12s"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span><b>CEP automático</b> e validação de CPF na hora.</span></div>
+<div class="li rv r" style="--d: .18s"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span><b>Selo de segurança</b> no topo e no rodapé.</span></div>
+<div class="li rv r" style="--d: 0s"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span><b>Opções de frete</b> com prazo e transportadora.</span></div>
+<div class="li rv r" style="--d: .06s; border-bottom: 0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span><b>Página de obrigado</b> e rastreio com a sua marca.</span></div>
 </div>
 </div>
 </section>
 
-<!-- GATEWAYS -->
-<section id="gateways" style="padding: 96px 0">
-<div class="wrap" style="display: flex; flex-direction: column; gap: 40px">
+<!-- SMART ROUTING com simulação -->
+<section id="gateways" style="padding: 112px 0">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 48px">
 <div class="g2" style="align-items: end">
-<div style="display: flex; flex-direction: column; gap: 16px">
-<span style="font-size: 14px; font-weight: 600; color: #1F846E">Smart Routing</span>
+<div class="rv" style="display: flex; flex-direction: column; gap: 16px">
+<span class="k">Smart Routing</span>
 <h2 class="h2">Troque a rota. Não o checkout.</h2>
 </div>
-<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #56635F">Contas de gateway caem, são bloqueadas e mudam de regra. Com a VOX, você nunca fica preso a um só: escolhe um para Pix, outro para cartão e distribui os pedidos como quiser.</p>
+<p class="rv" style="--d: .1s; margin: 0; font-size: 18px; line-height: 1.6; color: #56635F">Contas de gateway caem, são bloqueadas e mudam de regra. Com a VOX você nunca fica preso a um só: um gateway para Pix, outro para cartão, e os pedidos divididos como você quiser.</p>
 </div>
-<div class="g3">
-<div class="card" style="display: flex; flex-direction: column; gap: 10px">
-<div style="font-family: Manrope, sans-serif; font-weight: 800; font-size: 34px; letter-spacing: -0.04em; color: #1F846E">2 a 4</div>
-<h3 style="margin: 0; font-size: 17px; font-weight: 700">Gateways ao mesmo tempo</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #56635F">Divida os pedidos entre até 4 gateways, na porcentagem que você definir.</p>
+<div class="g2" style="align-items: stretch">
+<div class="rv sc" style="background: #0E1714; color: #fff; border-radius: 22px; padding: 32px; display: flex; flex-direction: column; gap: 22px; box-shadow: 0 40px 80px -40px rgba(14,23,20,.6)">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px"><b style="font-family: Manrope, sans-serif; font-size: 19px">Rota do Pix</b><span style="font-size: 12px; color: #7F958F">Simulação</span></div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; font-size: 14.5px"><span>Gateway A</span><span style="position: relative; width: 92px; text-align: right"><span style="position: absolute; right: 0; color: #22BF9D; font-weight: 600; animation: onA 10s infinite">● Ativo</span><span style="position: absolute; right: 0; color: #F08A5D; font-weight: 600; animation: onB 10s infinite">● Bloqueada</span>&nbsp;</span></div>
+<div style="height: 10px; border-radius: 999px; background: rgba(255,255,255,.08); overflow: hidden"><div class="bar" style="width: 100%; height: 100%; background: #1F846E; border-radius: 999px; animation: onA 10s infinite"></div></div>
 </div>
-<div class="card" style="display: flex; flex-direction: column; gap: 10px">
-<div style="font-family: Manrope, sans-serif; font-weight: 800; font-size: 34px; letter-spacing: -0.04em; color: #1F846E">R$ &gt;</div>
-<h3 style="margin: 0; font-size: 17px; font-weight: 700">Regra por valor</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #56635F">Mande os pedidos acima de um valor para outro gateway — ideal para tickets altos.</p>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; font-size: 14.5px"><span>Gateway B</span><span style="position: relative; width: 92px; text-align: right"><span style="position: absolute; right: 0; color: #7F958F; font-weight: 600; animation: onA 10s infinite">○ Reserva</span><span style="position: absolute; right: 0; color: #22BF9D; font-weight: 600; animation: onB 10s infinite">● Ativo</span>&nbsp;</span></div>
+<div style="height: 10px; border-radius: 999px; background: rgba(255,255,255,.08); overflow: hidden"><div class="bar" style="width: 100%; height: 100%; background: #1F846E; border-radius: 999px; animation: onB 10s infinite"></div></div>
 </div>
-<div class="card" style="display: flex; flex-direction: column; gap: 10px">
-<div style="font-family: Manrope, sans-serif; font-weight: 800; font-size: 34px; letter-spacing: -0.04em; color: #1F846E">5 min</div>
-<h3 style="margin: 0; font-size: 17px; font-weight: 700">Conciliação automática</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #56635F">Pedidos pendentes são conferidos na API do gateway. Webhook perdido não vira venda perdida.</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.55; color: #A9BDB7; border-top: 1px solid rgba(255,255,255,.1); padding-top: 18px">Gateway bloqueado? Você troca o Pix para outro no painel. Domínio, produtos e configurações continuam iguais.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 16px">
+<div class="card rv r" style="--d: 0s; display: flex; gap: 20px; align-items: center; padding: 22px 24px"><div style="font-family: Manrope, sans-serif; font-weight: 800; font-size: 34px; letter-spacing: -0.04em; color: #1F846E; min-width: 92px">até 4</div><div><b style="font-size: 16.5px">Gateways ao mesmo tempo</b><div style="font-size: 14.5px; color: #56635F; line-height: 1.5">Divida os pedidos na porcentagem que você definir.</div></div></div>
+<div class="card rv r" style="--d: .1s; display: flex; gap: 20px; align-items: center; padding: 22px 24px"><div style="font-family: Manrope, sans-serif; font-weight: 800; font-size: 34px; letter-spacing: -0.04em; color: #1F846E; min-width: 92px">R$ &gt;</div><div><b style="font-size: 16.5px">Regra por valor</b><div style="font-size: 14.5px; color: #56635F; line-height: 1.5">Pedidos acima de um valor vão para outro gateway.</div></div></div>
+<div class="card rv r" style="--d: .2s; display: flex; gap: 20px; align-items: center; padding: 22px 24px"><div style="font-family: Manrope, sans-serif; font-weight: 800; font-size: 34px; letter-spacing: -0.04em; color: #1F846E; min-width: 92px">5 min</div><div><b style="font-size: 16.5px">Conciliação automática</b><div style="font-size: 14.5px; color: #56635F; line-height: 1.5">Pendentes conferidos na API do gateway. Webhook perdido não vira venda perdida.</div></div></div>
+<div class="rv" style="--d: .3s; display: flex; flex-wrap: wrap; align-items: center; gap: 18px; padding: 8px 4px">
+<img src="img/appmax.webp" alt="Appmax" style="height: 26px; width: auto">
+<img src="img/mercadopago.webp" alt="Mercado Pago" style="height: 26px; width: auto">
+<img src="img/pagarme.png" alt="Pagar.me" style="height: 26px; width: auto">
+<img src="img/beehive.webp" alt="Beehive" style="height: 26px; width: auto">
+<span style="font-size: 14px; font-weight: 600; color: #56635F">+ 15 gateways · Pix em todos, cartão em 14</span>
 </div>
 </div>
-<div class="card" style="display: flex; flex-direction: column; gap: 20px">
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 20px">
-<span style="font-size: 14px; font-weight: 600; color: #56635F">19 gateways integrados</span>
-<img src="img/appmax.webp" alt="Appmax" style="height: 28px; width: auto">
-<img src="img/mercadopago.webp" alt="Mercado Pago" style="height: 28px; width: auto">
-<img src="img/pagarme.png" alt="Pagar.me" style="height: 28px; width: auto">
-<img src="img/beehive.webp" alt="Beehive" style="height: 28px; width: auto">
-</div>
-<div style="display: flex; flex-wrap: wrap; gap: 8px">
-<span class="chip">Appmax</span><span class="chip">Beehive</span><span class="chip">BlackCat</span><span class="chip">FintPag</span><span class="chip">Freepay</span><span class="chip">HylexPay</span><span class="chip">HyperCash</span><span class="chip">MangoFy</span><span class="chip">Mercado Pago</span><span class="chip">MushPag</span><span class="chip">Pagar.me</span><span class="chip">PagNiv</span><span class="chip">Pagou.ai</span><span class="chip">PinPay</span><span class="chip">PixGo</span><span class="chip">PushinPay</span><span class="chip">VeoPag</span><span class="chip">Vext</span><span class="chip">Wappi</span>
-</div>
-<p style="margin: 0; font-size: 13.5px; color: #56635F">Todos aceitam Pix. Cartão em 14 deles: transparente, tokenizado pelo SDK do gateway ou em campo seguro embutido, conforme cada um. A troca entre gateways é feita por você, no painel.</p>
 </div>
 </div>
 </section>
 
-<!-- RECUPERAÇÃO + PÓS-VENDA -->
-<section id="recuperacao" style="padding: 96px 0; background: #fff; border-top: 1px solid #D8DFDC; border-bottom: 1px solid #D8DFDC">
-<div class="wrap" style="display: flex; flex-direction: column; gap: 48px">
-<div style="display: flex; flex-direction: column; gap: 16px; max-width: 760px">
-<span style="font-size: 14px; font-weight: 600; color: #1F846E">Recuperação e pós-venda</span>
+<!-- RECUPERAÇÃO: linha do tempo desenhada no scroll -->
+<section id="recuperacao" style="padding: 112px 0; background: #fff; border-top: 1px solid #D8DFDC; border-bottom: 1px solid #D8DFDC">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 56px">
+<div class="rv" style="display: flex; flex-direction: column; gap: 16px; max-width: 780px">
+<span class="k">Recuperação e pós-venda</span>
 <h2 class="h2">A venda continua quando o cliente sai.</h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #56635F">Rotinas automáticas trabalham mesmo quando ninguém está olhando o painel.</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #56635F">Rotinas automáticas trabalham mesmo quando ninguém está olhando o painel.</p>
 </div>
-<div class="g3">
-<div style="display: flex; flex-direction: column; gap: 12px; border-top: 2px solid #1F846E; padding-top: 20px">
-<h3 style="margin: 0; font-family: Manrope, sans-serif; font-size: 20px; font-weight: 800">Carrinho abandonado</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #56635F">O cliente que preencheu os dados e saiu recebe um e-mail para voltar ao pedido. Você acompanha tudo na tela de carrinhos abandonados.</p>
-</div>
-<div style="display: flex; flex-direction: column; gap: 12px; border-top: 2px solid #1F846E; padding-top: 20px">
-<h3 style="margin: 0; font-family: Manrope, sans-serif; font-size: 20px; font-weight: 800">Pix não pago, Pix renovado</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #56635F">15 minutos depois, sai o e-mail de recuperação. Se o código já expirou, um Pix novo é gerado na hora — o cliente decidido nunca encontra um código morto.</p>
-</div>
-<div style="display: flex; flex-direction: column; gap: 12px; border-top: 2px solid #1F846E; padding-top: 20px">
-<h3 style="margin: 0; font-family: Manrope, sans-serif; font-size: 20px; font-weight: 800">Rastreio e e-mails</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #56635F">Pix gerado, pedido confirmado, em separação, enviado: e-mails transacionais e página de rastreio integrada ao 17TRACK, com caixa de entrada para responder clientes no painel.</p>
+<div class="rv" style="position: relative">
+<div class="hidem" style="position: absolute; left: 0; right: 0; top: 23px; height: 2px; background: #E3E8E6"></div>
+<div class="bar hidem" style="position: absolute; left: 0; right: 0; top: 23px; height: 2px; background: #1F846E"></div>
+<div class="g4" style="position: relative; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 12px"><span style="width: 48px; height: 48px; border-radius: 50%; background: #1F846E; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; box-shadow: 0 0 0 8px #fff">1</span><b style="font-family: Manrope, sans-serif; font-size: 19px">Cliente sai</b><span style="font-size: 15px; line-height: 1.55; color: #56635F">Preencheu os dados e não pagou. O carrinho aparece no seu painel.</span></div>
+<div style="display: flex; flex-direction: column; gap: 12px"><span style="width: 48px; height: 48px; border-radius: 50%; background: #1F846E; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; box-shadow: 0 0 0 8px #fff">2</span><b style="font-family: Manrope, sans-serif; font-size: 19px">E-mail em 15 min</b><span style="font-size: 15px; line-height: 1.55; color: #56635F">Sai o e-mail de carrinho abandonado ou de Pix não pago, com o link do pedido.</span></div>
+<div style="display: flex; flex-direction: column; gap: 12px"><span style="width: 48px; height: 48px; border-radius: 50%; background: #1F846E; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; box-shadow: 0 0 0 8px #fff">3</span><b style="font-family: Manrope, sans-serif; font-size: 19px">Pix renovado</b><span style="font-size: 15px; line-height: 1.55; color: #56635F">Voltou depois do prazo? Um Pix novo é gerado na hora — nunca um código morto.</span></div>
+<div style="display: flex; flex-direction: column; gap: 12px"><span style="width: 48px; height: 48px; border-radius: 50%; background: #0E1714; color: #73E8CE; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 8px #fff"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span><b style="font-family: Manrope, sans-serif; font-size: 19px">Venda recuperada</b><span style="font-size: 15px; line-height: 1.55; color: #56635F">E-mails de confirmação, separação e rastreio pelo 17TRACK, com a sua marca.</span></div>
 </div>
 </div>
 </div>
 </section>
 
 <!-- PAINEL + INTEGRAÇÕES -->
-<section style="padding: 96px 0">
+<section style="padding: 112px 0">
 <div class="wrap g2" style="align-items: start">
-<div style="display: flex; flex-direction: column; gap: 20px">
-<span style="font-size: 14px; font-weight: 600; color: #1F846E">Painel do lojista</span>
+<div class="rv l" style="display: flex; flex-direction: column; gap: 20px">
+<span class="k">Painel do lojista</span>
 <h2 class="h2">Toda a operação em um só lugar.</h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #56635F">Configure em minutos e acompanhe o funil da loja ao pagamento enquanto ele acontece.</p>
-<div style="display: flex; flex-direction: column; gap: 12px">
-<div class="li"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Vendas em tempo real e visitantes <b>online agora</b> no checkout</span></div>
-<div class="li"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Desempenho por produto e por dispositivo</span></div>
-<div class="li"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Várias lojas na mesma conta, com seletor rápido</span></div>
-<div class="li"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Exportação de vendas em planilha</span></div>
-<div class="li"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Guia de configuração passo a passo e premiação por marcos de faturamento</span></div>
-<div class="li"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Nome do produto mascarado para o gateway, quando você precisar</span></div>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #56635F">Configure em minutos e acompanhe o funil da loja ao pagamento enquanto ele acontece.</p>
+<div style="display: flex; flex-direction: column">
+<div class="li"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Vendas em tempo real e visitantes <b>online agora</b></span></div>
+<div class="li"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Desempenho por produto e por dispositivo</span></div>
+<div class="li"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Várias lojas na mesma conta e exportação de vendas</span></div>
+<div class="li" style="border-bottom: 0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Guia de configuração e nome do produto mascarado para o gateway</span></div>
 </div>
 </div>
 <div style="display: flex; flex-direction: column; gap: 16px">
-<div class="card" style="display: flex; gap: 16px; align-items: center">
+<div class="card rv r" style="--d: 0s; display: flex; gap: 16px; align-items: center">
 <img src="img/shopify.webp" alt="Shopify" style="width: 48px; height: 48px; object-fit: contain">
-<div><div style="font-weight: 700; font-size: 16px">Shopify</div><div style="font-size: 14.5px; color: #56635F; line-height: 1.5">Conecte a loja e sincronize os produtos com um clique.</div></div>
+<div><div style="font-weight: 700; font-size: 16.5px">Shopify</div><div style="font-size: 14.5px; color: #56635F; line-height: 1.5">Conecte a loja e sincronize os produtos com um clique.</div></div>
 </div>
-<div class="card" style="display: flex; gap: 16px; align-items: center">
+<div class="card rv r" style="--d: .1s; display: flex; gap: 16px; align-items: center">
 <img src="img/utmify.png" alt="Utmify" style="width: 48px; height: 48px; object-fit: contain; border-radius: 10px">
-<div><div style="font-weight: 700; font-size: 16px">Utmify</div><div style="font-size: 14.5px; color: #56635F; line-height: 1.5">Saiba de qual campanha veio cada venda.</div></div>
+<div><div style="font-weight: 700; font-size: 16.5px">Utmify</div><div style="font-size: 14.5px; color: #56635F; line-height: 1.5">Saiba de qual campanha veio cada venda.</div></div>
 </div>
-<div class="card" style="display: flex; flex-direction: column; gap: 12px">
-<div style="font-weight: 700; font-size: 16px">Pixels e eventos de compra</div>
+<div class="card rv r" style="--d: .2s; display: flex; flex-direction: column; gap: 12px">
+<div style="font-weight: 700; font-size: 16.5px">Pixels e eventos de compra</div>
 <div style="display: flex; flex-wrap: wrap; gap: 8px"><span class="chip">Meta + Conversions API</span><span class="chip">TikTok</span><span class="chip">Google / GA4</span><span class="chip">Webhooks</span></div>
-<div style="font-size: 14.5px; color: #56635F; line-height: 1.5">A compra é enviada pelo servidor quando o pagamento confirma — bloqueador de anúncio não derruba a sua otimização.</div>
+<div style="font-size: 14.5px; color: #56635F; line-height: 1.5">A compra é enviada pelo servidor quando o pagamento confirma: bloqueador de anúncio não derruba a sua otimização.</div>
 </div>
 </div>
 </div>
 </section>
 
-<!-- DINHEIRO + SEGURANÇA -->
-<section style="padding: 96px 0; background: #0E1714; color: #fff">
-<div class="wrap g2" style="align-items: start">
-<div style="display: flex; flex-direction: column; gap: 20px">
-<span style="font-size: 14px; font-weight: 600; color: #73E8CE">Transparência</span>
-<h2 class="h2" style="color: #fff">Seu dinheiro não passa pela VOX.</h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #A9BDB7">O valor de cada venda cai na sua conta do gateway, com o prazo e as regras dele. A taxa da VOX é cobrada à parte:</p>
-<div style="display: flex; flex-direction: column; gap: 12px; color: #DCE6E3; font-size: 15px; line-height: 1.55">
-<div>— Nada é descontado das suas vendas: o saldo acumula e você quita por Pix.</div>
-<div>— Venda estornada ou com chargeback tem a taxa cancelada automaticamente.</div>
-<div>— A baixa é automática assim que o Pix cai.</div>
+<!-- DINHEIRO: fluxo animado + SEGURANÇA -->
+<section style="padding: 112px 0; background: #09110E; color: #fff; position: relative; overflow: hidden">
+<div aria-hidden="true" style="position: absolute; left: 50%; top: 30%; width: 900px; height: 900px; border-radius: 50%; background: radial-gradient(circle, rgba(34,191,157,.18), transparent 60%); animation: gl 9s ease-in-out infinite"></div>
+<div class="wrap" style="position: relative; display: flex; flex-direction: column; gap: 64px">
+<div class="rv" style="display: flex; flex-direction: column; gap: 16px; align-items: center; text-align: center">
+<span class="k" style="color: #73E8CE">Transparência</span>
+<h2 class="h2" style="color: #fff; max-width: 760px">Seu dinheiro não passa pela VOX.</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #A9BDB7; max-width: 40rem">Cada venda é cobrada com a credencial da sua loja e cai na sua conta do gateway, com o prazo e as regras dele.</p>
 </div>
+<div class="rv sc" style="display: flex; align-items: center; gap: 0; flex-wrap: nowrap">
+<div style="flex: none; padding: 16px 18px; border-radius: 14px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.04); font-weight: 600; font-size: 15px">Comprador</div>
+<div style="flex: 1; position: relative; height: 2px; background: rgba(115,232,206,.25); margin: 0 8px; min-width: 24px"><span style="position: absolute; top: -4px; width: 10px; height: 10px; border-radius: 50%; background: #73E8CE; box-shadow: 0 0 0 6px rgba(115,232,206,.2); animation: trv 2.6s linear infinite"></span></div>
+<div style="flex: none; padding: 16px 18px; border-radius: 14px; border: 1.5px solid #22BF9D; background: rgba(34,191,157,.12); font-weight: 700; font-size: 15px; color: #73E8CE">Checkout VOX</div>
+<div style="flex: 1; position: relative; height: 2px; background: rgba(115,232,206,.25); margin: 0 8px; min-width: 24px"><span style="position: absolute; top: -4px; width: 10px; height: 10px; border-radius: 50%; background: #73E8CE; box-shadow: 0 0 0 6px rgba(115,232,206,.2); animation: trv 2.6s linear .9s infinite"></span></div>
+<div style="flex: none; padding: 16px 18px; border-radius: 14px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.04); font-weight: 600; font-size: 15px">Seu gateway</div>
+<div style="flex: 1; position: relative; height: 2px; background: rgba(115,232,206,.25); margin: 0 8px; min-width: 24px"><span style="position: absolute; top: -4px; width: 10px; height: 10px; border-radius: 50%; background: #73E8CE; box-shadow: 0 0 0 6px rgba(115,232,206,.2); animation: trv 2.6s linear 1.8s infinite"></span></div>
+<div style="flex: none; padding: 16px 18px; border-radius: 14px; background: #fff; color: #0E1714; font-weight: 700; font-size: 15px">Sua conta</div>
 </div>
-<div style="display: flex; flex-direction: column; gap: 20px">
-<span style="font-size: 14px; font-weight: 600; color: #73E8CE">Segurança</span>
-<h2 class="h2" style="color: #fff">Segurança é requisito, não opcional.</h2>
-<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
-<div style="border: 1px solid #2A3A35; border-radius: 14px; padding: 20px"><div style="font-weight: 700; margin-bottom: 6px">Credenciais criptografadas</div><div style="font-size: 14px; color: #A9BDB7; line-height: 1.5">Chaves dos gateways e da Shopify guardadas com AES-256-GCM.</div></div>
-<div style="border: 1px solid #2A3A35; border-radius: 14px; padding: 20px"><div style="font-weight: 700; margin-bottom: 6px">Preço calculado no servidor</div><div style="font-size: 14px; color: #A9BDB7; line-height: 1.5">Ninguém altera o valor do pedido pelo navegador.</div></div>
-<div style="border: 1px solid #2A3A35; border-radius: 14px; padding: 20px"><div style="font-weight: 700; margin-bottom: 6px">Cartão tokenizado</div><div style="font-size: 14px; color: #A9BDB7; line-height: 1.5">Nos gateways com SDK, o cartão vira um código seguro antes de sair do aparelho.</div></div>
-<div style="border: 1px solid #2A3A35; border-radius: 14px; padding: 20px"><div style="font-weight: 700; margin-bottom: 6px">Controle de acessos</div><div style="font-size: 14px; color: #A9BDB7; line-height: 1.5">Veja os dispositivos conectados e encerre sessões pelo painel.</div></div>
+<div class="g2" style="align-items: start">
+<div class="rv l" style="display: flex; flex-direction: column; gap: 14px; color: #DCE6E3; font-size: 16px; line-height: 1.55">
+<b style="font-family: Manrope, sans-serif; font-size: 22px; color: #fff">Taxa cobrada à parte, do jeito certo</b>
+<div style="display: flex; gap: 10px"><span style="color: #22BF9D">—</span>Nada é descontado das vendas: o saldo acumula e você quita por Pix.</div>
+<div style="display: flex; gap: 10px"><span style="color: #22BF9D">—</span>Venda estornada ou com chargeback tem a taxa cancelada automaticamente.</div>
+<div style="display: flex; gap: 10px"><span style="color: #22BF9D">—</span>A baixa é automática assim que o Pix cai.</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
+<div class="rv r" style="--d: 0s; border: 1px solid rgba(255,255,255,.12); border-radius: 16px; padding: 20px; background: rgba(255,255,255,.03)"><div style="font-weight: 700; margin-bottom: 6px">Credenciais criptografadas</div><div style="font-size: 14px; color: #A9BDB7; line-height: 1.5">Chaves dos gateways e da Shopify com AES-256-GCM.</div></div>
+<div class="rv r" style="--d: .08s; border: 1px solid rgba(255,255,255,.12); border-radius: 16px; padding: 20px; background: rgba(255,255,255,.03)"><div style="font-weight: 700; margin-bottom: 6px">Preço no servidor</div><div style="font-size: 14px; color: #A9BDB7; line-height: 1.5">Ninguém altera o valor do pedido pelo navegador.</div></div>
+<div class="rv r" style="--d: .16s; border: 1px solid rgba(255,255,255,.12); border-radius: 16px; padding: 20px; background: rgba(255,255,255,.03)"><div style="font-weight: 700; margin-bottom: 6px">Cartão tokenizado</div><div style="font-size: 14px; color: #A9BDB7; line-height: 1.5">Nos gateways com SDK, o cartão vira código seguro antes de sair do aparelho.</div></div>
+<div class="rv r" style="--d: .24s; border: 1px solid rgba(255,255,255,.12); border-radius: 16px; padding: 20px; background: rgba(255,255,255,.03)"><div style="font-weight: 700; margin-bottom: 6px">Controle de acessos</div><div style="font-size: 14px; color: #A9BDB7; line-height: 1.5">Veja dispositivos conectados e encerre sessões.</div></div>
 </div>
 </div>
 </div>
 </section>
 
 <!-- PLANOS -->
-<section id="planos" style="padding: 96px 0">
-<div class="wrap" style="display: flex; flex-direction: column; gap: 40px">
-<div style="display: flex; flex-direction: column; gap: 16px; align-items: center; text-align: center">
-<span style="font-size: 14px; font-weight: 600; color: #1F846E">Planos</span>
+<section id="planos" style="padding: 112px 0">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 48px">
+<div class="rv" style="display: flex; flex-direction: column; gap: 16px; align-items: center; text-align: center">
+<span class="k">Planos</span>
 <h2 class="h2">Comece grátis. Pague menos conforme cresce.</h2>
-<p style="margin: 0; font-size: 17px; color: #56635F">Todos os planos têm todos os recursos do checkout. Muda a taxa e a capacidade.</p>
+<p style="margin: 0; font-size: 18px; color: #56635F">Todos os recursos do checkout em todos os planos. Muda a taxa e a capacidade.</p>
 </div>
 <div class="g3" style="align-items: stretch">
-<div class="card" style="display: flex; flex-direction: column; gap: 16px">
+<div class="card rv" style="--d: 0s; display: flex; flex-direction: column; gap: 16px">
 <div style="font-family: Manrope, sans-serif; font-weight: 800; font-size: 22px">Basic</div>
 <div style="font-size: 14.5px; color: #56635F">Para quem está começando</div>
-<div><span style="font-family: Manrope, sans-serif; font-weight: 800; font-size: 40px; letter-spacing: -0.04em">Grátis</span></div>
+<div style="font-family: Manrope, sans-serif; font-weight: 800; font-size: 44px; letter-spacing: -0.04em">Grátis</div>
 <div style="display: flex; flex-direction: column; gap: 10px; font-size: 15px; color: #33403C; border-top: 1px solid #D8DFDC; padding-top: 16px">
 <div>Taxa por venda: <b>[TAXA PADRÃO]%</b></div><div>Vendas recuperadas: <b>10%</b></div><div><b>1</b> loja com domínio próprio</div><div>Histórico de carrinhos: <b>45 dias</b></div>
 </div>
-<a class="btn2" href="#planos" style="justify-content: center; margin-top: auto">Criar conta grátis</a>
+<a href="#planos" style="margin-top: auto; display: inline-flex; justify-content: center; align-items: center; min-height: 50px; border-radius: 12px; border: 1px solid #B9C4C0; color: #0E1714; font-weight: 600; text-decoration: none">Criar conta grátis</a>
 </div>
-<div class="card" style="display: flex; flex-direction: column; gap: 16px; border: 2px solid #1F846E; position: relative">
-<span style="position: absolute; top: -13px; left: 28px; background: #1F846E; color: #fff; font-size: 12.5px; font-weight: 600; padding: 4px 10px; border-radius: 999px">Mais escolhido</span>
+<div class="card rv" style="--d: .1s; display: flex; flex-direction: column; gap: 16px; border: 2px solid #1F846E; position: relative; box-shadow: 0 30px 60px -30px rgba(31,132,110,.5)">
+<span style="position: absolute; top: -14px; left: 28px; background: #1F846E; color: #fff; font-size: 12.5px; font-weight: 600; padding: 5px 12px; border-radius: 999px">Mais escolhido</span>
 <div style="font-family: Manrope, sans-serif; font-weight: 800; font-size: 22px">Premium</div>
 <div style="font-size: 14.5px; color: #56635F">Para quem fatura mais de R$ 30 mil por mês</div>
-<div><span style="font-family: Manrope, sans-serif; font-weight: 800; font-size: 40px; letter-spacing: -0.04em">R$ 127</span><span style="color: #56635F"> /30 dias</span></div>
+<div><span style="font-family: Manrope, sans-serif; font-weight: 800; font-size: 44px; letter-spacing: -0.04em">R$ 127</span><span style="color: #56635F"> /30 dias</span></div>
 <div style="display: flex; flex-direction: column; gap: 10px; font-size: 15px; color: #33403C; border-top: 1px solid #D8DFDC; padding-top: 16px">
 <div>Taxa por venda: <b>2%</b></div><div>Vendas recuperadas: <b>6%</b></div><div><b>5</b> lojas com domínio próprio</div><div>Histórico de carrinhos: <b>90 dias</b></div>
 </div>
 <a class="btn" href="#planos" style="justify-content: center; margin-top: auto">Assinar Premium</a>
 </div>
-<div class="card" style="display: flex; flex-direction: column; gap: 16px">
+<div class="card rv" style="--d: .2s; display: flex; flex-direction: column; gap: 16px">
 <div style="font-family: Manrope, sans-serif; font-weight: 800; font-size: 22px">Enterprise</div>
 <div style="font-size: 14.5px; color: #56635F">Para quem fatura mais de R$ 60 mil por mês</div>
-<div><span style="font-family: Manrope, sans-serif; font-weight: 800; font-size: 40px; letter-spacing: -0.04em">R$ 447</span><span style="color: #56635F"> /30 dias</span></div>
+<div><span style="font-family: Manrope, sans-serif; font-weight: 800; font-size: 44px; letter-spacing: -0.04em">R$ 447</span><span style="color: #56635F"> /30 dias</span></div>
 <div style="display: flex; flex-direction: column; gap: 10px; font-size: 15px; color: #33403C; border-top: 1px solid #D8DFDC; padding-top: 16px">
 <div>Taxa por venda: <b>1,5%</b></div><div>Vendas recuperadas: <b>4,5%</b></div><div><b>10</b> lojas com domínio próprio</div><div>Histórico de carrinhos: <b>120 dias</b></div>
 </div>
-<a class="btn2" href="#planos" style="justify-content: center; margin-top: auto">Assinar Enterprise</a>
+<a href="#planos" style="margin-top: auto; display: inline-flex; justify-content: center; align-items: center; min-height: 50px; border-radius: 12px; border: 1px solid #B9C4C0; color: #0E1714; font-weight: 600; text-decoration: none">Assinar Enterprise</a>
 </div>
 </div>
 </div>
 </section>
 
 <!-- FAQ -->
-<section id="duvidas" style="padding: 96px 0; background: #fff; border-top: 1px solid #D8DFDC">
+<section id="duvidas" style="padding: 112px 0; background: #fff; border-top: 1px solid #D8DFDC">
 <div class="wrap g2" style="align-items: start">
-<div style="display: flex; flex-direction: column; gap: 16px">
+<div class="rv l" style="display: flex; flex-direction: column; gap: 16px">
 <h2 class="h2">O essencial, sem enrolação.</h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #56635F">As dúvidas que aparecem antes de colocar a VOX em produção.</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #56635F">As dúvidas que aparecem antes de colocar a VOX em produção.</p>
 </div>
-<div>
+<div class="rv r">
 <details open><summary>A VOX recebe o dinheiro das minhas vendas?</summary><p style="margin: 12px 0 0; font-size: 15px; line-height: 1.6; color: #56635F">Não. Cada cobrança é criada com a credencial da sua loja, na sua conta do gateway, e o valor cai lá. A taxa da VOX é cobrada à parte, por Pix, a partir do extrato do painel.</p></details>
 <details><summary>Posso usar gateways diferentes para Pix e cartão?</summary><p style="margin: 12px 0 0; font-size: 15px; line-height: 1.6; color: #56635F">Sim. Pix e cartão são configurados separados. Com o Smart Routing, você divide os pedidos entre até 4 gateways ou manda os pedidos acima de um valor para outro gateway.</p></details>
 <details><summary>O checkout pode usar o domínio da minha loja?</summary><p style="margin: 12px 0 0; font-size: 15px; line-height: 1.6; color: #56635F">Sim. Você aponta um subdomínio (como checkout.sualoja.com.br) com um único registro CNAME, e o HTTPS é emitido sozinho.</p></details>
@@ -338,21 +389,51 @@ details{border-bottom:1px solid #D8DFDC;padding:20px 0}summary{cursor:pointer;fo
 </section>
 
 <!-- CTA FINAL -->
-<section style="padding: 112px 0; background: #E6F4F0; border-top: 1px solid #D8DFDC; text-align: center">
-<div class="wrap" style="display: flex; flex-direction: column; gap: 24px; align-items: center">
-<img src="img/vox-logo.png" alt="" style="height: 56px; width: auto">
-<h2 class="h2" style="max-width: 760px; font-size: clamp(34px, 5vw, 60px)">Conecte sua Shopify e venda com um checkout que é seu.</h2>
-<p style="margin: 0; font-size: 17px; color: #56635F; max-width: 36rem">Crie a conta grátis, conecte a loja, escolha o gateway e publique. Sem mensalidade para começar.</p>
-<a class="btn" href="#planos">Criar minha conta grátis</a>
+<section style="position: relative; padding: 140px 0; background: #09110E; color: #fff; text-align: center; overflow: hidden">
+<div aria-hidden="true" style="position: absolute; left: 50%; top: 50%; width: 700px; height: 700px; border-radius: 50%; border: 1.5px solid rgba(115,232,206,.45); animation: ring 6s linear infinite"></div>
+<div aria-hidden="true" style="position: absolute; left: 50%; top: 50%; width: 700px; height: 700px; border-radius: 50%; border: 1.5px solid rgba(115,232,206,.45); animation: ring 6s linear 3s infinite"></div>
+<div aria-hidden="true" style="position: absolute; left: 50%; top: 50%; width: 640px; height: 640px; border-radius: 50%; background: radial-gradient(circle, rgba(34,191,157,.3), transparent 65%); animation: gl 7s ease-in-out infinite"></div>
+<div class="wrap rv sc" style="position: relative; display: flex; flex-direction: column; gap: 26px; align-items: center">
+<img src="img/vox-logo.png" alt="" style="height: 60px; width: auto">
+<h2 class="h2" style="color: #fff; max-width: 820px; font-size: clamp(38px, 5.6vw, 72px)">Conecte sua Shopify e venda com um checkout que é seu.</h2>
+<p style="margin: 0; font-size: 18px; color: #A9BDB7; max-width: 36rem">Crie a conta grátis, conecte a loja, escolha o gateway e publique. Sem mensalidade para começar.</p>
+<a class="btn" href="#planos" style="min-height: 56px; font-size: 16.5px; padding: 0 30px">Criar minha conta grátis
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 </div>
 </section>
 
-<footer style="background: #0E1714; color: #A9BDB7; padding: 32px 0; font-size: 13.5px">
+<footer style="background: #09110E; color: #7F958F; padding: 28px 0; font-size: 13.5px; border-top: 1px solid rgba(255,255,255,.08)">
 <div class="wrap" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px">
 <span><b style="color: #fff; font-family: Manrope, sans-serif">VOX</b> · Infraestrutura de checkout para operações Shopify</span>
 <span>[CNPJ] · [CONTATO]</span>
 </div>
 </footer>
 </div>
+<script>
+(function () {
+    var io;
+    var root = document.documentElement;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    root.classList.add('js');
+    var fmt = function (n) { return Math.round(n).toLocaleString('pt-BR'); };
+    var count = function (el) {
+      var end = parseFloat(el.getAttribute('data-count')); var t0 = null;
+      var step = function (t) { if (!t0) t0 = t; var p = Math.min((t - t0) / 1600, 1); el.textContent = fmt(end * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    };
+    io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('in');
+        e.target.querySelectorAll('[data-count]').forEach(count);
+        io.unobserve(e.target);
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+    var watch = function () { document.querySelectorAll('.rv:not(.in), .bar:not(.in)').forEach(function (el) { io.observe(el); }); };
+    watch(); var t = setTimeout(watch, 300);
+    var onS = function () { root.style.setProperty('--sy', String(Math.min(window.scrollY, 900))); };
+    window.addEventListener('scroll', onS, { passive: true }); onS();
+})();
+</script>
 </body>
 </html>
